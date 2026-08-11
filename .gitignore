@@ -1,0 +1,45 @@
+# Env
+.env
+.env.local
+*.env
+
+# Node / pnpm
+node_modules/
+dist/
+build/
+.pnpm-store/
+*.log
+
+# Python / uv
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/htmlcov/
+backend/.coverage
+
+# Expo / React Native
+mobile/.expo/
+mobile/.expo-shared/
+mobile/dist/
+mobile/*.jks
+mobile/*.p8
+mobile/*.p12
+mobile/*.key
+mobile/*.mobileprovision
+
+# Generated API clients
+frontend/src/api/generated/
+mobile/src/api/generated/
+packages/shared/src/generated/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Docker
+docker-compose.override.yml

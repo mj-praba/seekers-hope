@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Seekers Hope",
+    "slug": "seekers-hope",
+    "scheme": "seekershope",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.seekershope.app"
+    },
+    "android": {
+      "package": "com.seekershope.app"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
