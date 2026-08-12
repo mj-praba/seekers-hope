@@ -50,3 +50,7 @@ pnpm lint               # lint all workspaces (eslint)
 pnpm typecheck          # tsc across workspaces
 pnpm generate-client    # regenerate the typed API client from the running backend's OpenAPI spec
 ```
+
+## License
+
+[MIT](LICENSE)
