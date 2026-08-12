@@ -1,19 +1,26 @@
-FROM python:3.12-slim AS base
+# Build context is the repo root (see docker-compose.yml: context: ., dockerfile: backend/Dockerfile)
+# so pnpm can resolve the workspace lockfile.
+FROM node:20-slim AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
 
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+FROM base AS build
+WORKDIR /repo
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY backend/package.json backend/package.json
+RUN pnpm install --frozen-lockfile --filter backend...
+COPY backend backend
+RUN pnpm --filter backend build
 
-WORKDIR /app
+FROM base AS runtime
+WORKDIR /repo
+ENV NODE_ENV=production
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY backend/package.json backend/package.json
+RUN pnpm install --frozen-lockfile --filter backend --prod
+COPY --from=build /repo/backend/dist backend/dist
 
-ENV UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=copy \
-    PYTHONUNBUFFERED=1
-
-COPY pyproject.toml uv.lock* ./
-RUN uv sync --no-install-project --no-dev
-
-COPY . .
-RUN uv sync --no-dev
-
+WORKDIR /repo/backend
 EXPOSE 8000
-
-CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["node", "dist/main.js"]

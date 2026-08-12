@@ -1,5 +1,7 @@
 # Seekers Hope — Monorepo Scaffold Plan
 
+> **Update (2026-08-12)**: the backend was switched from FastAPI (Python) to **NestJS + TypeScript** (TypeORM, Postgres/pgvector, Redis), keeping frontend (React) and mobile (Expo/React Native) as originally scaffolded. The FastAPI-specific details below are kept for history; see [README.md](../README.md) for the current stack and setup steps.
+
 ## Context
 
 `seekers-hope` is a greenfield project for an AI job-search/interview co-pilot, per the HLD/LLD the user provided (job aggregation, AI matching, company enrichment, notifications, application tracking). The directory currently has only empty stub folders (`backend/app/{api,api_v1,endpoints,db,core}`, empty `frontend/`, empty `mobile/`) and a root `package.json` with an npm/yarn-style `"workspaces"` field — no actual code exists yet.

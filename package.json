@@ -5,14 +5,14 @@
   "packageManager": "pnpm@11.21.0+sha512.521705bce689924eac72f5a3587122f362689ef6571e55ba80076fd637c11132ecffada26fad4ea79c485bfddbfd3d5a2a5b05805a77e893de71ec8a6cca3bb1",
   "scripts": {
     "dev": "concurrently -n backend,frontend -c blue,green \"pnpm dev:backend\" \"pnpm dev:frontend\"",
-    "dev:backend": "cd backend && uv run uvicorn app.main:app --reload",
+    "dev:backend": "pnpm --filter backend start:dev",
     "dev:frontend": "pnpm --filter frontend dev",
     "dev:mobile": "pnpm --filter mobile start",
     "generate-client": "pnpm --filter @seekers-hope/shared generate-client",
-    "lint": "pnpm --filter frontend lint && pnpm --filter mobile lint && cd backend && uv run ruff check .",
-    "typecheck": "pnpm --filter frontend typecheck && pnpm --filter mobile typecheck && cd backend && uv run mypy app",
-    "test:backend": "cd backend && uv run pytest",
-    "build": "pnpm --filter frontend build"
+    "lint": "pnpm --filter frontend lint && pnpm --filter mobile lint && pnpm --filter backend lint",
+    "typecheck": "pnpm --filter frontend typecheck && pnpm --filter mobile typecheck && pnpm --filter backend typecheck",
+    "test:backend": "pnpm --filter backend test",
+    "build": "pnpm --filter frontend build && pnpm --filter backend build"
   },
   "devDependencies": {
     "@types/node": "^20.14.2",
